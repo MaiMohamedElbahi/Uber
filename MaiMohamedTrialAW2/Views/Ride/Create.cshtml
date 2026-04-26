@@ -1,0 +1,49 @@
+﻿@model MaiMohamedTrialAW2.ViewModels.RideVM
+<h1>Create Ride</h1>
+<a asp-action="Index" class="btn btn-primary">Back</a>
+<form asp-action="Create" method="post">
+    <div>
+        <label>Pick Up Location</label>
+        <input asp-for="PickUpLocation" />
+    </div>
+    <div>
+        <label>Drop Off Location</label>
+        <input asp-for="DropOffLocation" />
+    </div>
+    <div>
+        <label>Ride Date</label>
+        <input asp-for="RideDateTime" type="date" />
+    </div>
+    <div>
+        <label>Fare</label>
+        <input asp-for="Fare" />
+    </div>
+    <div>
+        <label>Customer</label>
+        <select asp-for="UserId">
+            @foreach(var uuser in Model.Users)
+            {
+                <option value="@uuser.Id">@uuser.Name</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label>Driver</label>
+        <select asp-for="DriverId">
+            @foreach (var uuser in Model.Drivers)
+            {
+                <option value="@uuser.DriverId">@uuser.Name</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label>Vehicle Type</label>
+        <select asp-for="VehicleTypeId">
+            @foreach (var uuser in Model.VehicleTypes)
+            {
+                <option value="@uuser.VehicleTypeId">@uuser.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit">Submit</button>
+</form>

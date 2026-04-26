@@ -1,0 +1,22 @@
+﻿@model MaiMohamedTrialAW2.ViewModels.VehicleTypeVM
+<h1>VehicleTypes</h1>
+<a asp-action="Create" class="btn btn-primary">Create VehicleType</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>License Number</th>
+            <th>Created By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var entity in Model.VehicleTypes)
+        {
+            <tr>
+                <td>@entity.Name</td>
+                <td>@entity.BaseFare</td>
+                <td>@Model.Users.Where(e => e.Id == entity.UserId).FirstOrDefault().Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,36 @@
+﻿@model MaiMohamedTrialAW2.ViewModels.DriverVM
+<h1>Create Driver</h1>
+<a asp-action="Index" class="btn btn-primary">Back</a>
+<form asp-action="Create" method="post">
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label>LicenseNumber</label>
+        <input asp-for="LicenseNumber" />
+    </div>
+    <div>
+        <label>Status</label>
+        <select asp-for="Status">
+
+            <option value="Available">Available</option>
+            <option value="Busy">Busy</option>
+            
+        </select>
+    </div>
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" />
+    </div>
+    <div>
+        <label>Created By</label>
+        <select asp-for="UserId">
+            @foreach(var uuser in Model.Users)
+            {
+                <option value="@uuser.Id">@uuser.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit">Submit</button>
+</form>

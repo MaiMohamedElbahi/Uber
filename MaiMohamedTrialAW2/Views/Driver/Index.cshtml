@@ -1,0 +1,26 @@
+﻿@model MaiMohamedTrialAW2.ViewModels.DriverVM
+<h1>Drivers</h1>
+<a asp-action="Create" class="btn btn-primary">Create Driver</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>License Number</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Created By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var entity in Model.Drivers)
+        {
+            <tr>
+                <td>@entity.Name</td>
+                <td>@entity.LicenseNumber</td>
+                <td>@entity.Phone</td>
+                <td>@entity.Status</td>
+                <td>@Model.Users.Where(e => e.Id == entity.UserId).FirstOrDefault().Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

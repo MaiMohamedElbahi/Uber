@@ -1,0 +1,23 @@
+﻿@model MaiMohamedTrialAW2.ViewModels.VehicleTypeVM
+<h1>Create VehicleType</h1>
+<a asp-action="Index" class="btn btn-primary">Back</a>
+<form asp-action="Create" method="post">
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label>Base Fare</label>
+        <input asp-for="BaseFare" />
+    </div>
+    <div>
+        <label>Created By</label>
+        <select asp-for="UserId">
+            @foreach(var uuser in Model.Users)
+            {
+                <option value="@uuser.Id">@uuser.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit">Submit</button>
+</form>

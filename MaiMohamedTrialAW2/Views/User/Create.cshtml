@@ -1,0 +1,29 @@
+﻿@model User
+<h1>Create User</h1>
+<a asp-action="Index" class="btn btn-primary">Back</a>
+<form asp-action="Create" method="post">
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" />
+    </div>
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" />
+    </div>
+    <div>
+        <label>Role</label>
+        <select asp-for="Role">
+            <option value="Admin">Admin</option>
+            <option value="Customer">Customer</option>
+        </select>
+    </div>
+    <button type="submit">Submit</button>
+</form>

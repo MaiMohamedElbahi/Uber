@@ -1,0 +1,29 @@
+﻿@model MaiMohamedTrialAW2.ViewModels.RideVM
+<h1>Rides</h1>
+<a asp-action="Create" class="btn btn-primary">Create Ride</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Pick Up Location</th>
+            <th>Drop Off Location</th>
+            <th>Ride Date</th>
+            <th>Driver</th>
+            <th>Vehicle Type</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var entity in Model.Rides)
+        {
+            <tr>
+                <td>@entity.PickUpLocation</td>
+                <td>@entity.DropOffLocation</td>
+                <td>@entity.RideDateTime</td>
+                <td>@Model.Drivers.Where(e => e.DriverId == entity.DriverId).FirstOrDefault().Name</td>
+                <td>@Model.VehicleTypes.Where(e => e.VehicleTypeId == entity.VehicleTypeId).FirstOrDefault().Name</td>
+                <td>@entity.Status</td>
+                
+            </tr>
+        }
+    </tbody>
+</table>
